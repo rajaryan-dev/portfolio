@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Raj Aryan Portfolio Demo</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;height:100vh;height:100dvh;overflow:hidden;background:#a9d4ee;color:#f6f4ee;font:15px/1.6 system-ui,sans-serif}
+canvas{display:block;touch-action:none}
+button,a.btn{font:600 14px system-ui,sans-serif;color:#f6f4ee;background:#1f2521e6;border:1px solid #fff3;border-radius:6px;padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.red,a.red{background:#9e3b36}
+nav{position:fixed;top:8px;left:8px;right:8px;display:flex;gap:6px;overflow-x:auto;z-index:2}
+#hero{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center;padding:8vw;background:linear-gradient(90deg,#101813e0,#10181340);z-index:1}
+#hero h1{font-size:clamp(36px,8vw,72px);margin:0;line-height:1.1}
+.tag{font-family:ui-monospace,monospace;letter-spacing:.12em;color:#b7e29a}
+#exit{position:fixed;top:8px;right:8px;z-index:5;white-space:nowrap}
+#snd{position:fixed;bottom:8px;right:8px;z-index:5;padding:4px 9px}
+nav{right:130px!important}
+#prompt{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);white-space:nowrap}
+#stick{position:fixed;right:20px;bottom:60px;width:110px;height:110px;border-radius:50%;background:#0004;border:2px solid #fff6;touch-action:none}
+#knob{position:absolute;left:33px;top:33px;width:40px;height:40px;border-radius:50%;background:#fffc}
+#jump{position:fixed;left:20px;bottom:40px}
+dialog{background:#1f2521f5;color:inherit;border:1px solid #fff3;border-radius:12px;width:min(560px,92vw);max-height:80vh;padding:22px}
+dialog::backdrop{background:#0007}
+#x{position:sticky;top:0;float:right;z-index:2;padding:2px 9px;margin:-10px -10px 0 8px}
+dialog h3{color:#b7e29a;margin-bottom:2px}
+dialog a{color:#b7e29a}
+details{border:1px solid #fff2;border-radius:8px;padding:10px 12px;margin:8px 0}
+summary{cursor:pointer;font-weight:700}
+[hidden]{display:none!important}
+button,a.btn{font-family:ui-monospace,Menlo,monospace;background:#777;text-shadow:2px 2px #333;border:3px solid;border-color:#bbb #333 #333 #bbb;border-radius:0}
+button.red{background:#9e3b36}
+#hero h1,dialog h2{font-family:"Press Start 2P",monospace;text-shadow:4px 4px #222}
+#hero h1{font-size:clamp(24px,7vw,56px);line-height:1.5}
+dialog{border:4px solid;border-color:#aaa #111 #111 #aaa;border-radius:0}
+#hero{display:block;overflow-y:auto;padding:20px max(24px,calc(50% - 240px)) 200px;color:#1d1f1c;background:#ffffff40;font-family:ui-monospace,Menlo,monospace}
+#hero header,.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#hero a{color:#1d1f1c}
+#hero h1{font-size:clamp(15px,4.6vw,24px);line-height:2;text-shadow:none;margin:36px 0 12px}
+#hero h1 span,#hero h2{color:#2f6f32}
+#hero h2{font:14px "Press Start 2P",monospace;margin-top:32px}
+.card{width:100%;text-align:left}
+.float{animation:bob 1.6s steps(3) infinite;flex:none}
+.cube{display:block;margin:36px auto}
+@keyframes bob{50%{transform:translateY(-8px)}}
+#menu{position:fixed;left:12px;right:12px;bottom:12px;max-width:480px;margin:auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;padding:8px;background:#c6c6c6;border:4px solid;border-color:#fff #555 #555 #fff}
+body:has(#hero:not([hidden])) nav{display:none}
+@media (prefers-reduced-motion:reduce){.float{animation:none}}
+#hero header,#hero h1,#hero>p,#hero h2{background:#f4f1e8e0;padding:6px 10px}
+#hero h2,#hero>p{width:fit-content}
+.card{background:#555d}
+.building{margin-top:6px;padding:9px 13px;color:#f6f4ee;font:600 14px ui-monospace,Menlo,monospace;text-shadow:2px 2px #333;border:3px solid;border-color:#bbb #333 #333 #bbb}
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+</head>
+<body>
+<nav id="nav" aria-label="Sections"></nav>
+<div id="hero">
+ <header><b>RAJ ARYAN</b><a href="https://www.linkedin.com/in/raj-aryan-01b3a53b2/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/rajaryan-dev" target="_blank" rel="noopener">GitHub</a></header>
+ <div class="top">
+  <h1>FULL-STACK<br>DEVELOPER<br><span>BUILDING<br>DIGITAL<br>WORLDS.</span></h1>
+  <svg class="float" width="90" height="130" viewBox="0 0 9 13" shape-rendering="crispEdges" role="img" aria-label="Pixel character of Raj"><path fill="#1c120c" d="M2 0h5v2H2z"/><path fill="#c9946b" d="M2 2h5v3H2zM0 9h1v1H0zM8 9h1v1H8z"/><path fill="#222" d="M3 3h1v1H3zM5 3h1v1H5z"/><path fill="#1b1b1f" d="M2 5h5v5H2zM0 5h2v4H0zM7 5h2v4H7zM2 10h2v3H2zM5 10h2v3H5z"/><path fill="#a8322d" d="M4 5h1v4H4zM2 9h5v1H2z"/></svg>
+ </div>
+ <p>Hey, I'm Raj. I build interactive web apps and explore where software engineering meets AI.</p>
+ <p><button class="red" id="go" disabled>Loading world…</button> <button id="cv">View Resume</button></p>
+ <p><span aria-hidden="true" style="color:#b3261e">♥♥♥♥♥</span><br><progress id="xp" max="6" value="0"></progress> <span id="xptext">XP: 0/6 areas explored</span></p>
+ <h2>PROJECTS</h2>
+ <div class="card building"><b>BUILDING...</b><br>More projects in progress.</div>
+ <svg class="float cube" width="120" height="120" viewBox="0 0 24 24" shape-rendering="crispEdges" aria-hidden="true"><path fill="#7cc653" d="M12 1l10 5-10 5L2 6z"/><path fill="#8a5a35" d="M2 6l10 5v12L2 18z"/><path fill="#6e4527" d="M22 6l-10 5v12l10-5z"/><path fill="#4f8a3c" d="M2 6l10 5v3L2 9zM22 6l-10 5v3l10-5z"/></svg>
+ <div id="menu"></div>
+</div>
+<button id="exit" hidden>✕ Exit World</button>
+<button id="snd" aria-label="Toggle sound" title="Sound on/off">🔊</button>
+<button id="prompt" hidden></button>
+<div id="stick" hidden><div id="knob"></div></div>
+<button id="jump" hidden>Jump</button>
+<dialog id="d"><button type="button" id="x" aria-label="Close">✕</button><div id="body"></div><button type="button" id="cl">Close</button></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// ---------- CONTENT ----------
+const ul=a=>"<ul>"+a.map(x=>`<li>${x}</li>`).join("")+"</ul>";
+const sec=(h,a)=>`<h3>${h}</h3>${ul(a)}`;
+const link=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
+const GH=link("https://github.com/rajaryan-dev","GitHub profile");
+const LI=link("https://www.linkedin.com/in/raj-aryan-01b3a53b2/","LinkedIn profile");
+const proj=(n,t,st)=>`<details><summary>${n}</summary><p>${t}</p>${st?`<p>Status: ${st}</p>`:""}</details>`;
+const PAGES={
+ About:"<p>Hey, I'm Raj Aryan, a Full-Stack Developer and AI &amp; LLM Engineer. I have hands-on experience building web applications, REST APIs, authentication systems and AI/LLM-powered products, and I'm skilled in JavaScript, React, Node.js, Python and SQL. I'm seeking a Full-Stack or Software Developer internship to contribute to real-world software and AI-driven projects.</p><p>Greater Noida, Uttar Pradesh, India</p><h3>Education</h3><p>B.Tech, Computer Science and Engineering<br>IILM University, Greater Noida<br>Expected 2028</p><h3>Developer journey</h3><p>I'm a Computer Science student interested in full-stack development, backend engineering, AI and cybersecurity. I've worked on projects involving frontends, backend systems, authentication, databases and AI integration, and I focus on understanding how systems work internally.</p>"+sec("Career objectives",["Secure a technical software development internship","Grow as a Full-Stack Developer","Develop expertise in AI and cybersecurity","Build scalable, practical applications","Improve backend engineering and system design"])+sec("Interests",["Full-stack and backend engineering","AI and machine learning","Cybersecurity","APIs, databases and software architecture"]),
+ Projects:`<details open><summary>Interview Master | AI/LLM-Integrated Web Application</summary><p>An interview-preparation app that analyzes a resume or self-description against a job description and generates an interview report: match score, technical and behavioral questions, skill gaps and a preparation plan. It can also generate a tailored resume PDF.</p><h3>Technologies</h3>${ul(["React, Vite, SCSS","Node.js, Express, MongoDB","Google Gemini API","JWT authentication with HTTP-only cookies"])}<p>Status: Completed</p><p>${link("https://interview-master-sepia-nu.vercel.app/","Live demo")} · ${link("https://github.com/rajaryan-dev/Interview-Master","GitHub repository")}</p></details>`+`<details><summary>Bank Transaction System | Backend Ledger</summary><p>A backend banking-ledger API for user accounts and money transfers. Balances are derived from immutable CREDIT/DEBIT ledger entries, and transfers run inside MongoDB transactions with idempotency keys to prevent duplicate processing. Email notifications are sent for registration and transactions.</p><h3>Technologies</h3>${ul(["Node.js, Express","MongoDB, Mongoose","JWT authentication with cookies, bcrypt","Nodemailer"])}<p>Status: Completed</p><p>${link("https://github.com/rajaryan-dev/Backend-ledger","GitHub repository")}</p></details>`+`<details><summary>Spotify Clone | Music Streaming Web App</summary><p>A music streaming web app inspired by Spotify, with cookie-based JWT authentication and a persistent bottom player. Users can browse and search songs, build playlists, like songs and see recently played tracks. Artist accounts can add their own songs. Uses fictional demo tracks, not copyrighted audio.</p><h3>Technologies</h3>${ul(["React 19, Vite, Tailwind CSS, React Router","Node.js, Express, MongoDB, Mongoose","JWT in httpOnly cookies, bcrypt","Tests with node:test and Supertest"])}<p>Status: Completed</p><p>${link("https://github.com/rajaryan-dev/Potify","GitHub repository")}</p></details>`+`<details><summary>Secure Auth | Full-Stack Authentication Application</summary><p>A MERN authentication application with cookie-based JWT sessions, email verification, password reset and profile settings. Security measures include CSRF protection, rate limiting and security headers.</p><h3>Technologies</h3>${ul(["React, Vite","Node.js, Express","MongoDB, Mongoose","JWT, bcrypt, Helmet, express-rate-limit","Nodemailer"])}<p>Status: Completed</p><p>${link("https://github.com/rajaryan-dev/Secure-Auth","GitHub repository")}</p></details>`+`<h3>Building</h3><p>More projects in progress.</p><p>${GH}</p>`,
+ Skills:sec("Languages",["JavaScript, Python, SQL"])+sec("Frontend",["HTML5, CSS3, React.js, Tailwind CSS, Responsive Web Design"])+sec("Backend",["Node.js, Express.js, Python, REST APIs, JWT Authentication, System Design"])+sec("Databases",["MongoDB, MySQL, Redis"])+sec("AI &amp; LLM",["LLM API Integration, Prompt Engineering, AI-Powered Applications","Machine Learning Fundamentals, Scikit-learn"])+sec("Tools &amp; Platforms",["Git, GitHub, VS Code, Postman, Vercel, Render"]),
+ Achievements:sec("Certifications",["Forage: Software Engineering Job Simulation (2026)","Python Essentials: Training Certificate","Voice AI Builders' Room: Microsoft × Aight","Paytm AI Builder Workshop"]),
+ "Engineering Lab":"<p>Areas I explore through experiments. These are not production projects.</p>"+sec("Backend",["REST APIs, authentication, architecture, server-side development"])+sec("Databases",["MongoDB, MySQL queries, database design, data modelling"])+sec("AI and machine learning",["Scikit-learn, regression and classification, anomaly detection, LLM integrations"]),
+ Contact:`<p>Open to technical internship and job opportunities.</p>${sec("Preferred roles",["Full-Stack Developer Intern","Frontend Developer Intern","Backend Developer Intern","AI / Software Development Intern"])}<p>${link("mailto:rajaryan171812@gmail.com","rajaryan171812@gmail.com")}<br>${LI}<br>${GH}</p>`,
+ Resume:`<p><b>Full-Stack Developer | AI &amp; LLM Engineer</b><br>Greater Noida, Uttar Pradesh, India</p><p><a href="data:application/pdf;base64,JVBERi0xLjQKJZOMi54gUmVwb3J0TGFiIEdlbmVyYXRlZCBQREYgZG9jdW1lbnQgKG9wZW5zb3VyY2UpCjEgMCBvYmoKPDwKL0YxIDIgMCBSIC9GMiAzIDAgUgo+PgplbmRvYmoKMiAwIG9iago8PAovQmFzZUZvbnQgL0hlbHZldGljYSAvRW5jb2RpbmcgL1dpbkFuc2lFbmNvZGluZyAvTmFtZSAvRjEgL1N1YnR5cGUgL1R5cGUxIC9UeXBlIC9Gb250Cj4+CmVuZG9iagozIDAgb2JqCjw8Ci9CYXNlRm9udCAvSGVsdmV0aWNhLUJvbGQgL0VuY29kaW5nIC9XaW5BbnNpRW5jb2RpbmcgL05hbWUgL0YyIC9TdWJ0eXBlIC9UeXBlMSAvVHlwZSAvRm9udAo+PgplbmRvYmoKNCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2luL3Jhai1hcnlhbi0wMWIzYTUzYjIpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMzU3Ljk0ODYgNzU1LjExNCA1MDAuMjcxIDc2NS42NzQgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjUgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9yYWphcnlhbi1kZXYpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMTQ1Ljg1OTggNzQyLjkxNCAyNDAuMjQ4NiA3NTMuNDc0IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iago2IDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL3BvcnRmb2xpby10ZW4tc2lnbWEtZjV1N3UxdHNxbS52ZXJjZWwuYXBwLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyODQuNjAwNiA3NDIuOTE0IDQ0OS40MTU4IDc1My40NzQgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjcgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vaW50ZXJ2aWV3LW1hc3Rlci1zZXBpYS1udS52ZXJjZWwuYXBwLykKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyOTEuOTEyOCA1MjcuMzc0IDMwNy41MDE4IDUzNy41NzQgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjggMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9yYWphcnlhbi1kZXYvSW50ZXJ2aWV3LU1hc3RlcikKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAzMTQuNDM3OCA1MjcuMzc0IDM0MC44ODk4IDUzNy41NzQgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjkgMCBvYmoKPDwKL0EgPDwKL1MgL1VSSSAvVHlwZSAvQWN0aW9uIC9VUkkgKGh0dHBzOi8vZ2l0aHViLmNvbS9yYWphcnlhbi1kZXYvQmFja2VuZC1sZWRnZXIpCj4+IC9Cb3JkZXIgWyAwIDAgMCBdIC9SZWN0IFsgMjUxLjA0NjQgNDYzLjM3NCAyNzcuNDk4NCA0NzMuNTc0IF0gL1N1YnR5cGUgL0xpbmsgL1R5cGUgL0Fubm90Cj4+CmVuZG9iagoxMCAwIG9iago8PAovQSA8PAovUyAvVVJJIC9UeXBlIC9BY3Rpb24gL1VSSSAoaHR0cHM6Ly9naXRodWIuY29tL3JhamFyeWFuLWRldi9TZWN1cmUtQXV0aCkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyODQuNzU1MiAzOTkuMzc0IDMxMS4yMDcyIDQwOS41NzQgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjExIDAgb2JqCjw8Ci9BIDw8Ci9TIC9VUkkgL1R5cGUgL0FjdGlvbiAvVVJJIChodHRwczovL2dpdGh1Yi5jb20vcmFqYXJ5YW4tZGV2L1BvdGlmeSkKPj4gL0JvcmRlciBbIDAgMCAwIF0gL1JlY3QgWyAyNDIuMzI0OCAzMzUuMzc0IDI2OC43NzY4IDM0NS41NzQgXSAvU3VidHlwZSAvTGluayAvVHlwZSAvQW5ub3QKPj4KZW5kb2JqCjEyIDAgb2JqCjw8Ci9Bbm5vdHMgWyA0IDAgUiA1IDAgUiA2IDAgUiA3IDAgUiA4IDAgUiA5IDAgUiAxMCAwIFIgMTEgMCBSIF0gL0NvbnRlbnRzIDE2IDAgUiAvTWVkaWFCb3ggWyAwIDAgNTk1LjI3NTYgODQxLjg4OTggXSAvUGFyZW50IDE1IDAgUiAvUmVzb3VyY2VzIDw8Ci9Gb250IDEgMCBSIC9Qcm9jU2V0IFsgL1BERiAvVGV4dCAvSW1hZ2VCIC9JbWFnZUMgL0ltYWdlSSBdCj4+IC9Sb3RhdGUgMCAKICAvVHJhbnMgPDwKCj4+IC9UeXBlIC9QYWdlCj4+CmVuZG9iagoxMyAwIG9iago8PAovUGFnZU1vZGUgL1VzZU5vbmUgL1BhZ2VzIDE1IDAgUiAvVHlwZSAvQ2F0YWxvZwo+PgplbmRvYmoKMTQgMCBvYmoKPDwKL0F1dGhvciAoUmFqIEFyeWFuKSAvQ3JlYXRpb25EYXRlIChEOjIwMjYxMjA3MDMyMTM2KzA1JzAwJykgL0NyZWF0b3IgKFwodW5zcGVjaWZpZWRcKSkgL0tleXdvcmRzICgpIC9Nb2REYXRlIChEOjIwMjYxMjA3MDMyMTM2KzA1JzAwJykgL1Byb2R1Y2VyIChSZXBvcnRMYWIgUERGIExpYnJhcnkgLSBcKG9wZW5zb3VyY2VcKSkgCiAgL1N1YmplY3QgKFwodW5zcGVjaWZpZWRcKSkgL1RpdGxlIChSYWogQXJ5YW4gLSBSZXN1bWUpIC9UcmFwcGVkIC9GYWxzZQo+PgplbmRvYmoKMTUgMCBvYmoKPDwKL0NvdW50IDEgL0tpZHMgWyAxMiAwIFIgXSAvVHlwZSAvUGFnZXMKPj4KZW5kb2JqCjE2IDAgb2JqCjw8Ci9GaWx0ZXIgWyAvQVNDSUk4NURlY29kZSAvRmxhdGVEZWNvZGUgXSAvTGVuZ3RoIDI4MzIKPj4Kc3RyZWFtCkdiISNdPkJBTj4mcTlTWWtiZ1Q9UGBVI1I+XlRpZmBdMWQ+Ki5qRGtEJiJeVmU6cmdWKS5kRTE6dXJkS0MuOGkmIlBeI0Fvcl1DQE5NTiExWUloUktWV0VDMyVfMVhXYzJiIWtcQD9PcG9jVWdOW3BfMzwpRj9ZTHFnLkNqRzZZNTsjN11SRzxpXWZAPjdIQ3BaYGUjJVxMUWBTPHRWc3MyJmQqPEUsam9oa05NUyRaXlRXZGZxI25oXmshbmJnOCcnJ2g4cGJwXTVyZUI1a0p1bis1WUEqYzlAaEo0REksO1lhXm1ZI1ErQStnIkM0I20jTE9YTU01PF1wQFNAPF5VRHRMIyQiXGttOk1jYG9oXmVHIU5wRXIuRjFsLCxCTzFbKVtxS0hrZCo5XExnayNYXzptM1ApPkpDODM/b0tXaCRiOixIJU0xSSI7NkNpbVBtcHMiZVYjJyFsZmc7LWwzWC09QCo8VkpmbkVWZkZbMlJncFpQSUdGZkQ4ZytncTMmV0hDa2xhV0xfJGIjTUdnLmhiOlZVb1BjWTFYdHBsaUBkQm9fZlNqPm1VInREQUs5N21gWyYwNVApO2gqI2VlYiFZKmNUU2pUMSJZUUg3ZDRINy10KD0vc2AvOCl1WmI0MGUwLnFAWk4zSSQzMyhbQFRpUFtELTU2WEpTUT0zMFppYzgvQTUmIWo+b1g1cW1WP0QzMDBbN1FzLl8pVilHKSkrMGsjS0c+Sm1zXWFuN1w1QC4tbVtFTE1waDVUN15fZElfYkU/KCM5V0JGNk81bzk3YnUwLlB0ZlJCaVRwb2xEU2w3b0wiZUNGbkZbPD5zKk8+KU4wdEQ5QlFRP3VCSnQiXVZbdSYiSSdfTE9NJj8vTmgoMmZPVGk2ODpgcjEtMlksUFU/SyE3WW8zPFQyRlVTLFw7S1w7TmMkIlwwW2lzXEpNVl9mYFhFW0VCKm9ZVXNHais0UmYvQ2FmaS5eK0VZODszSDdfTkc4Lj4nRnA/KjAwO0U/X2JDPkVsIXJOWEo/PGEiJjJdZkoyNFZcLmhdalJrL3I4XlAjdGsrYHRQaHA4LjNFVltHWF8zJC9ycHU8RVFuSC10TmJLSmdiSk85I01eWTQvW2JWUVhsLDxuSDtic2UoU2IjUDErTE4jUj1tMz8xQnRdak0zbnQ2R3MsQihrRmlnXDpCW3VYIzFMIUxTIUAsMFkqaTouKStMcmsiSChCPjpLY3A1cC9iYkNHKyQ8QUA3IzRWRTpfKEshKDJMOEE6YU9qUS1lYyMwbmgpSVFsI09JZGQ2a1RWbGwvSXRRXTY0TWNQO0I8VFUwST5bb1FtMlk6R2RzLztAayNMWlpqLl1zIkRMI3NPZklNTyw2JVRnWEFhKyJsXy1iT0MhV0ZHVVxlMUddQUI+RjFoRkY+TD9wUUZTckEqRC1ZIisvQkNXWzk8NiU6UC9jNlFbPXIvTlNDN1MyZTAiSSEtU1dWNjpiYV1CYTozLFw4cCpyRmk4SlBxck9wUiduNHBCXD44Q2ddUEJraHAhaEsyMjxDUU4hVztmMGtgPU9bayRnaWJab0RZOkxOLSUiaDUtVSUvPi0+KWFuTWQxLGByMDNEMUZTMEo1UGlSOGVYP3IwXmUjJj5jN1FFLiwxVTI0Xl1OWW4rcWZmYyJkJlclPGcrVWpKPVZUSis4YVYnYVs7XkBYWlFBTkpHNSM+NlRvaiZxKWdpUW5vbE9pPFpLXHAxLSZwO01oRnQ9LWxXM1onOXFyUSVSY1FWcSpKZWo8VTwjSypbSG9CZWZMUEkwOzYyNkRMJUlbQT1pSFhxUFtibSE8aTRyYC1HbDtwdSUodGAnM0RhQFE9QWA+QExlKE48RDo9ITg+ZjRMQWFeLiIvQ2RaYV0hdSVcS202ckhfVWF1QD8lKTJMPSZjVjU/Uz1bSihIREI6VjhlKW5lL1w9a28qbk1oZE5zOTk5SUNJYF40N287Q10jZigqKEFVXWJnI1tkYW1hdDpgQnQkNl1la2l0XmRTcDZ1SGBbbVVkME0jREA5UDJTYkBkaG85OXJWdDYuOW1PJF9lZCs9XF0pbCs8WEs1MUchJkdKTTJCVCN0aVtIRkRSN0A9MTs/VV1ZZltgPW9tX3UsTy8kOD4+PFMnPFldW2RXMiRGTz08VUk2MkAuZ1xxW3RaWWlXW0RqJGFgMC1dTzNRQ1dIaU49JGFRTDNPOyxEXTszalRwWzdHcDFhYzM1JCFrSCs6J1YpUy1SNjJlXiJTJ29SWz5sOzFdSFhWMS5YcUApXzVoXkIiOz1VYlZIaFNhTT5JI0RWTGpiSXApY2daOlxkSztcM1JQV3FfcklwUCo8Xkk/Xl9eWDtJOm06Qz90ak8tSTJcPm9Oa2hePStpXyUsUkJTWjJBb0NOZmdkSDsyW2hGL1VOZydFXlYyaS9la3NpUkQ0QldfS20vJC9WXW9BR0E+ck5cYjFcWCsvJ0FJTyFaUCdTMXM7MkJiWWosTlVqa09gMCE+KFFLKlk7M0c6WGYpT2QqJ2UscF1GY0hEND1eZGc+TVJadG1ZL1ZqKWJ1NT5fVycjMVxBXDpjYUMiOytNZ01NaVpSPFE3UG0qMFslIW4oMnIrMzJqdEFoVkVJOT1mbzZBNi9TTmpxNWY0TlAnPzdQNiJEOl11KWAjLGdMMClBNERFdD08TiZEQyNXQVM1MXEjYScsWVVnM01gRj4jXScrV006KExVTHFxYXE0M1smMmxjMDsrXShUKWNYYEJ0cTdTNkIlNjROUiE2dXJTdWsxbyk4Q1BxV14tNj5RLWpgJVNcMClFQFdSMFU8NTdJLXIiTjlAK1ZmKjA7OipzYitlRD9aIU8tVmBuSCQ3OEBkbSJZVyZUXC5Eb0l1amF1Qz0nTEFKQTFQJkoiZWMsUUFwP3IlTDRWN3VVNFVrNmwxcWRqS1VGLS1OajItKXRlS0xiLDIzWCY3JTE/InVxWVJsIklYNW5KSFY/NHArRWFEVls9SkxFYDcyOy9aX0VVNCdUWlkyK0VCZCRyIlI2TVZbYzNFPClLZUtHUVlYRDFQQTc4L0w/QiI8ISNYZ0k0UCFUPj8/ajZxNTcxZSN1RnAtOW8/UHQuMTQ1Yjw5IUlmPiZeOm4/JVBIZ2llN1BdOGlBLGA4bTc+KSNMb0xzMlcjTWhwSk83YU4oZyZlbyo/XC5sOWNfbzw2LGN0XDVHRj4vdF5TW11RV2RnKFk5ZVE7cS1TNDlSYGUtPylKaTQ7NW8pYTBqY1teOTtQQiNPSkRzJV5wMkhqQmInVj5WKDI/ZmlzQiZXcy4+c1xFMSpLSmYyJHQhZyYuLFFtL0hbVT84aWRNXDMiOWJgYTphQnBBRlV0WTpORWVXRWJSMUpMTURObWlnLDcoUzozbiMsXGRZPlE6YyJZSyp0c1c9UV5PPmA9RzRzNFBYcklbaiJtX0ksJjtfJ19dUjNtI3BsSm4rOCVbWUxGRV1iITxrTVNpUVpQaW07WSc8bFVAXkc7aCZyWmlFOyUjVyx0MFheRSplbUI+IWtQNHFhMmBdW0xFJ2BXMlxKcnJiNzMkNEAkcHBDN2RtQippQ1MnUURHOSxZLCIuUyUqcmk1P1tTMUByc29WTCVFUEdJYklURHRpLXF0M2RNQGViYnRJYEEhXGtAalU9JzdXMmUpUF9gYFhQOTldLWlcYylrTGgvP0JJcFpCN2ZxU0A5QlFdVVZkKnNwTnQqaSMtOkRDPlo5PVE0RzpqcnRLJyxwVSEsKTw6IS8pbWF+PmVuZHN0cmVhbQplbmRvYmoKeHJlZgowIDE3CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDA2MSAwMDAwMCBuIAowMDAwMDAwMTAyIDAwMDAwIG4gCjAwMDAwMDAyMDkgMDAwMDAgbiAKMDAwMDAwMDMyMSAwMDAwMCBuIAowMDAwMDAwNTE3IDAwMDAwIG4gCjAwMDAwMDA2OTggMDAwMDAgbiAKMDAwMDAwMDg5OCAwMDAwMCBuIAowMDAwMDAxMDkzIDAwMDAwIG4gCjAwMDAwMDEyOTEgMDAwMDAgbiAKMDAwMDAwMTQ4NyAwMDAwMCBuIAowMDAwMDAxNjgxIDAwMDAwIG4gCjAwMDAwMDE4NzAgMDAwMDAgbiAKMDAwMDAwMjEzOCAwMDAwMCBuIAowMDAwMDAyMjA4IDAwMDAwIG4gCjAwMDAwMDI0OTAgMDAwMDAgbiAKMDAwMDAwMjU1MSAwMDAwMCBuIAp0cmFpbGVyCjw8Ci9JRCAKWzw5MmNhN2RjZWQ0N2U4N2M4YmJhMjc1NjJjZGU2OGNiOT48OTJjYTdkY2VkNDdlODdjOGJiYTI3NTYyY2RlNjhjYjk+XQolIFJlcG9ydExhYiBnZW5lcmF0ZWQgUERGIGRvY3VtZW50IC0tIGRpZ2VzdCAob3BlbnNvdXJjZSkKCi9JbmZvIDE0IDAgUgovUm9vdCAxMyAwIFIKL1NpemUgMTcKPj4Kc3RhcnR4cmVmCjU0NzUKJSVFT0YK" download="Raj_Aryan_Resume.pdf">Download resume (PDF)</a></p>`+sec("Summary",["Full-Stack Developer with hands-on experience building web applications, REST APIs, authentication systems and AI/LLM-powered products, seeking a Full-Stack or Software Developer internship."])+sec("Skills",["JavaScript, Python, SQL | React.js, Tailwind CSS | Node.js, Express.js, REST APIs, JWT | MongoDB, MySQL, Redis | LLM API integration, Scikit-learn | Git, Vercel, Render"])+sec("Education",["B.Tech, Computer Science and Engineering, IILM University, Greater Noida (expected 2028)"])+sec("Projects",["Interview Master | AI/LLM-Integrated Web Application","Bank Transaction System | Backend Ledger","Secure Auth | Full-Stack Authentication Application","Spotify Clone | Music Streaming Web App"])+sec("Certifications",["Forage: Software Engineering Job Simulation (2026)","Python Essentials: Training Certificate","Voice AI Builders\' Room: Microsoft × Aight","Paytm AI Builder Workshop"])
+};
+const WORLD={About:"Spawn House",Skills:"Inventory",Projects:"Crafting Table",Achievements:"Enchanting Room","Engineering Lab":"Redstone Lab",Contact:"Nether Portal"};
+const seen=new Set();
+function open(name){$("body").innerHTML=`<h2>${name}</h2>${PAGES[name]}`;
+ if(WORLD[name]){seen.add(name);$("xp").value=seen.size;$("xptext").textContent=`XP: ${seen.size}/6 areas explored`}
+ clearKeys();if(!$("d").open)$("d").showModal()}
+const keys={},stick={x:0,y:0};
+function clearKeys(){for(const k in keys)keys[k]=0;stick.x=stick.y=0;$("knob").style.transform=""}
+Object.keys(PAGES).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.style.flex="none";b.onclick=()=>open(n);$("nav").append(b)});
+Object.keys(PAGES).forEach(n=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>open(n);$("menu").append(b)});
+
+$("x").onclick=$("cl").onclick=()=>$("d").close();
+$("d").addEventListener("click",e=>{const r=$("d").getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$("d").close()});
+$("cv").onclick=()=>open("Resume");
+// ---------- WORLD ----------
+function start(){
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,1.5));R.shadowMap.enabled=true;document.body.prepend(R.domElement);
+const S=new THREE.Scene();S.background=new THREE.Color(0xa9d4ee);S.fog=new THREE.Fog(0xa9d4ee,45,95);
+const C=new THREE.PerspectiveCamera(60,1,.1,200);
+S.add(new THREE.HemisphereLight(0xffffff,0x4a6b3a,.75));
+const sun=new THREE.DirectionalLight(0xfff0d0,.75);sun.position.set(15,30,10);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-32,right:32,top:32,bottom:-32});sun.shadow.mapSize.set(1024,1024);S.add(sun);
+const geos={},mats={},walls=[];
+// 16x16 pixel texture generated from a base colour
+function mat(c){if(mats[c])return mats[c];
+ const v=document.createElement("canvas");v.width=v.height=16;const g=v.getContext("2d");
+ for(let i=0;i<256;i++){const n=((i*73+(i>>4)*151+c)%7)/6;const k=new THREE.Color(c).multiplyScalar(.82+n*.3);g.fillStyle="#"+k.getHexString();g.fillRect(i%16,i>>4,1,1)}
+ const t=new THREE.CanvasTexture(v);t.magFilter=THREE.NearestFilter;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+ return mats[c]=new THREE.MeshLambertMaterial({map:t})}
+// repeat the texture once per world unit so blocks stay square
+function geo(w,h,d){const key=[w,h,d]+"";if(geos[key])return geos[key];
+ const q=new THREE.BoxGeometry(w,h,d),u=q.attributes.uv,f=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];
+ for(let i=0;i<u.count;i++){const [a,b]=f[i>>2];u.setXY(i,u.getX(i)*a,u.getY(i)*b)}
+ return geos[key]=q}
+function box(x,y,z,w,h,d,c,parent=S){const m=new THREE.Mesh(geo(w,h,d),mat(c));m.position.set(x,y,z);m.castShadow=h>.3;m.receiveShadow=true;parent.add(m);return m}
+const wall=(x,z,w,d)=>walls.push([x-w/2,x+w/2,z-d/2,z+d/2]);
+box(0,-.5,0,120,1,120,0x5f9e45);
+// river and bridge
+box(0,.02,-4,120,.05,5,0x3f8fd0);wall(-31.5,-4,60,5);wall(31.5,-4,60,5);
+box(0,.1,-4,3,.15,6,0x9a7046);[-1.5,1.5].forEach(x=>{box(x,.6,-4,.2,.2,6,0x6e4d2f);wall(x,-4,.2,6)});
+// paths
+box(0,.03,-2,2.4,.05,34,0xbfa775);box(0,.04,6,28,.05,2,0xbfa775);box(0,.04,-12,28,.05,2,0xbfa775);
+box(17.5,.05,5,9,.05,1.6,0xbfa775);
+// mountains, waterfall, forest
+for(let i=0;i<44;i++){const a=i/44*Math.PI*2,r=40+(i%3)*3,x=Math.cos(a)*r,z=Math.sin(a)*r,h=7+(i*7)%11;
+ box(x,h/2,z,8,h,8,0x7d857f);box(x,h+.6,z,8.2,1.2,8.2,h>13?0xf4f4f0:0x4f8a3c);box(x,h*.2,z,10,h*.4,10,0x58913f)}
+box(-34.8,5,-4,.6,10,4,0x8fd0f5);
+for(let i=0;i<40;i++){const x=((i*17)%50)-25,z=((i*29)%52)-26;
+ if((Math.abs(x)<18&&z>-21&&z<16)||(x>16&&z>-3&&z<9))continue;
+ box(x,1,z,.6,2,.6,0x6b4a2b);box(x,2.6,z,2.4,1.4,2.4,0x2f6f32);box(x,3.8,z,1.4,1,1.4,0x3d8a3c);wall(x,z,.8,.8)}
+// stepped hills, clouds, sun, flowers
+[[-23,16],[23,18],[-23,-22],[23,-22]].forEach(([x,z])=>{for(let i=0;i<3;i++){const w=7-i*2;box(x,i+.4,z,w,.8,w,0x7a5232);box(x,i+.9,z,w,.2,w,0x5f9e45)}wall(x,z,7,7)});
+for(let i=0;i<14;i++){const m=new THREE.Mesh(geo(6+i%3*2,.8,4),new THREE.MeshBasicMaterial({color:0xffffff,fog:false}));m.position.set((i*23)%70-35,18+i%3,(i*41)%70-35);S.add(m)}
+const sq=new THREE.Mesh(geo(5,5,1),new THREE.MeshBasicMaterial({color:0xfff3a0,fog:false}));sq.position.set(20,35,-60);S.add(sq);
+for(let i=0;i<90;i++){const x=(i*37)%44-22,z=(i*53)%40-18;if(Math.abs(x)<2.5||Math.abs(z+4)<4||Math.abs(z-6)<2||Math.abs(z+12)<2)continue;box(x,.15,z,.2,.3,.2,[0xd84a3a,0xf2d23c,0x4f8a3c][i%3])}
+// buildings
+function label(text,x,y,z){const c=document.createElement("canvas");c.width=512;c.height=96;const g=c.getContext("2d");
+ g.fillStyle="#1f2521";g.fillRect(0,0,512,96);g.fillStyle="#fff";g.font="bold 42px system-ui";g.textAlign="center";g.fillText(text,256,63);
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c)}));s.position.set(x,y,z);s.scale.set(5,.94,1);S.add(s)}
+const places=[["About",-11,10,0x8a5a35],["Projects",11,10,0x9e3b36],["Skills",-11,-16,0x3f6f66],["Engineering Lab",11,-16,0x56606b],["Contact",0,-22,0x5b2a86],["Achievements",21,1,0x2f4f8f]];
+places.forEach(([n,x,z,c])=>{
+ box(x,.25,z,6.4,.5,5.4,0x777d78);box(x,2,z,6,3,5,0xded6c4);
+ [-2.9,2.9].forEach(i=>box(x+i,2,z+2.45,.4,3,.3,0x6e4d2f));
+ box(x,3.8,z,7,.6,6,c);box(x,4.4,z,5,.6,4,c);
+ box(x,1.5,z+2.52,1.4,2,.1,0x3a2618);[-1.9,1.9].forEach(i=>box(x+i,2.1,z+2.52,1.3,1.2,.1,0x8fc9e0));
+ wall(x,z,6.4,5.4);label(WORLD[n],x,5.8,z)});
+// character: black outfit, red details
+const P=new THREE.Group();S.add(P);
+const limb=(x,y,c,h)=>{const g=new THREE.Group();g.position.set(x,y,0);box(0,-h/2,0,.28,h,.3,c,g);P.add(g);return g};
+const limbs=[limb(-.16,.7,0x1b1b1f,.7),limb(.16,.7,0x1b1b1f,.7),limb(.45,1.45,0x1b1b1f,.7),limb(-.45,1.45,0x1b1b1f,.7)];
+box(0,1.08,0,.62,.76,.34,0x1b1b1f,P);box(0,1.1,.18,.1,.7,.02,0xa8322d,P);box(0,.74,0,.64,.08,.36,0xa8322d,P);
+box(0,1.72,0,.52,.52,.52,0xc9946b,P);box(0,2,-.02,.56,.16,.58,0x1c120c,P);[-.12,.12].forEach(x=>box(x,1.76,.27,.08,.06,.02,0x222222,P));
+P.position.set(0,0,15);P.rotation.y=Math.PI;
+// ---------- CONTROLS ----------
+let yaw=0,pitch=.35,vy=0,near=null,playing=false,drag=null,last=performance.now(),walkT=0,dirty=true;
+addEventListener("keydown",e=>{if($("d").open||!playing)return;
+ if(e.code==="Escape"){e.preventDefault();clearKeys();open("About");return}
+ if(e.code==="KeyE"&&near){e.preventDefault();open(near);return}
+ if(e.code==="Space")e.preventDefault();keys[e.code]=1});
+addEventListener("keyup",e=>keys[e.code]=0);addEventListener("blur",clearKeys);
+const el=R.domElement;
+el.onpointerdown=e=>{drag=[e.pointerId,e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{if(!drag||e.pointerId!==drag[0])return;yaw-=(e.clientX-drag[1])*.005;pitch=Math.max(.15,Math.min(.9,pitch+(e.clientY-drag[2])*.003));drag=[drag[0],e.clientX,e.clientY];dirty=true};
+el.onpointerup=el.onpointercancel=()=>drag=null;
+const st=$("stick");
+const move=e=>{const r=st.getBoundingClientRect();let x=(e.clientX-r.left-55)/40,y=(e.clientY-r.top-55)/40;const l=Math.max(1,Math.hypot(x,y));stick.x=x/l;stick.y=y/l;$("knob").style.transform=`translate(${stick.x*34}px,${stick.y*34}px)`};
+st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);move(e)};st.onpointermove=e=>{if(st.hasPointerCapture(e.pointerId))move(e)};
+st.onpointerup=st.onpointercancel=()=>{stick.x=stick.y=0;$("knob").style.transform=""};
+$("jump").onpointerdown=()=>{if(P.position.y===0)vy=7};
+$("prompt").onclick=()=>near&&open(near);
+const blocked=(x,z)=>Math.abs(x)>28||Math.abs(z)>28||walls.some(w=>x>w[0]-.35&&x<w[1]+.35&&z>w[2]-.35&&z<w[3]+.35);
+function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix();dirty=true}
+addEventListener("resize",resize);resize();
+const target=new THREE.Vector3();
+function loop(t){
+ requestAnimationFrame(loop);
+ const dt=Math.min((t-last)/1000,.05);last=t;
+ let ix=(keys.KeyD||0)-(keys.KeyA||0)+stick.x,iz=(keys.KeyS||0)-(keys.KeyW||0)+stick.y;
+ const l=Math.max(1,Math.hypot(ix,iz));ix/=l;iz/=l;
+ const moving=Math.hypot(ix,iz)>.1;
+ if(keys.Space&&P.position.y===0)vy=7;
+ const jumping=vy!==0||P.position.y>0;
+ if(!moving&&!jumping&&!dirty)return;
+ if(moving){
+  const dx=(ix*Math.cos(yaw)+iz*Math.sin(yaw))*6*dt,dz=(iz*Math.cos(yaw)-ix*Math.sin(yaw))*6*dt;
+  if(!blocked(P.position.x+dx,P.position.z))P.position.x+=dx;
+  if(!blocked(P.position.x,P.position.z+dz))P.position.z+=dz;
+  P.rotation.y=Math.atan2(dx,dz);walkT+=dt*10}
+ if(jumping){vy-=20*dt;P.position.y+=vy*dt;if(P.position.y<=0){P.position.y=0;vy=0}}
+ const swing=moving?Math.sin(walkT)*.7:0;limbs.forEach((m,i)=>m.rotation.x=i%3?-swing:swing);
+ near=null;places.forEach(([n,x,z])=>{if(Math.hypot(P.position.x-x,P.position.z-z-3.5)<2.2)near=n});
+ $("prompt").hidden=!playing||!near;if(near)$("prompt").textContent="Enter "+WORLD[near]+" (E)";
+ const d=9;target.set(P.position.x+Math.sin(yaw)*Math.cos(pitch)*d,1.5+Math.sin(pitch)*d,P.position.z+Math.cos(yaw)*Math.cos(pitch)*d);
+ C.position.lerp(target,.15);C.lookAt(P.position.x,1.6,P.position.z);
+ dirty=C.position.distanceTo(target)>.01;
+ R.render(S,C)}
+C.position.set(0,6,25);requestAnimationFrame(loop);
+$("go").disabled=false;$("go").textContent="Explore World";
+$("go").onclick=()=>{playing=true;dirty=true;$("hero").hidden=true;$("go").blur();$("jump").hidden=false;st.hidden=false;$("exit").hidden=false};
+$("exit").onclick=()=>{playing=false;near=null;clearKeys();dirty=true;$("hero").hidden=false;$("exit").hidden=true;$("jump").hidden=true;st.hidden=true;$("prompt").hidden=true;if($("d").open)$("d").close()};
+}
+// ---------- CLICK SOUND ----------
+(()=>{let ac=null,on=true;try{on=localStorage.getItem("snd")!=="0"}catch(e){}
+const b=$("snd");const upd=()=>{b.textContent=on?"🔊":"🔇"};upd();
+const raw=Uint8Array.from(atob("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xf/J/8X/wf/C/73/tf+4/7z/vv/H/87/yf/H/9L/z//A/7z/wf/E/8n/yv/H/8f/xv/F/8n/0P/T/9P/0//X/+D/4//d/9z/5f/u//D/8P/0//j/9v/2//r///8DAAIA+v/6/wQACgAGAAAAAAAHAAsABQADAAYABgAIAA0ADAAKABAAFAARABMAFgATABIAFQAXABgAHQAlACYAHgAZACIALAApACIAIwAnACQAGwAYACAAJQAhAB0AHwAlACYAIQAdAB4AHwAeABwAHgAhAB0AFgATABIADwANAAwADQAPAA0ABgACAAEA/v/4//T/9v/7//r/8//x//P/9f/2//P/7//w//H/8P/y//X/8//z//P/8f/y//T/8//w/+3/7f/t/+r/5f/l/+f/5//o/+n/6f/s/+7/7v/t/+//8f/z//X/9P/0//X/9v/2//T/9v/6//n/9//6//v/+P/2//T/9v/5//n/9v/5//7//v/7//v//v8AAAAA//8AAAIAAgAAAAAAAgAFAAYABgAFAAUABwAHAAUABQAGAAUAAwAEAAQAAwADAAMABAAFAAUAAwADAAQABAADAAMABAAFAAQABAAEAAQAAwABAAEAAQABAAEAAAD////////9//3//////wAA///+//7////+//7//v///////v/+//7//v/+//3//f/+//7//v/+//7//v/+//7//v/+//7//v////////8AAAAAAAAAAAAA"),c=>c.charCodeAt(0));let buf=null,loading=null;
+function load(a){return loading||(loading=new Promise((ok,no)=>a.decodeAudioData(raw.buffer.slice(0),ok,no)).then(x=>buf=x))}
+function synth(a,t,out){const play=at=>{const s=a.createBufferSource();s.buffer=buf;const f=a.createBiquadFilter();f.type="lowpass";f.frequency.value=2200;const g=a.createGain();g.gain.value=.25;s.connect(f);f.connect(g);g.connect(out);s.start(at)};if(buf)play(t);else load(a).then(()=>play(a.currentTime)).catch(()=>{})}
+window.mcClickSynth=synth;
+function unlock(){if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;try{ac=new A()}catch(e){return null}}if(ac.state!=="running")ac.resume().catch(()=>{});return ac}
+function click(){const a=unlock();if(!a||!on)return;
+ const go=()=>synth(a,a.currentTime+.01,a.destination);
+ if(a.state==="running")go();else a.resume().then(go).catch(()=>{})}
+["pointerdown","pointerup","touchend","keydown"].forEach(ev=>document.addEventListener(ev,unlock,true));
+document.addEventListener("pointerdown",e=>{if(e.target.closest("#stick,#snd,#jump")||!e.target.closest("button,a,summary,[onclick]"))return;click()},true);
+b.onclick=()=>{on=!on;upd();try{localStorage.setItem("snd",on?"1":"0")}catch(e){}if(on)click()};
+})();
+try{start()}catch(e){$("go").textContent="3D unavailable: use the menu above"}
+</script>
+</body>
+</html>
